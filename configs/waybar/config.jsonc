@@ -6,7 +6,7 @@
   "spacing": 6,
   "modules-left": ["custom/launcher", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
+  "modules-right": ["custom/calculator", "custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
 
   "custom/launcher": {
     "format": "\uf0c9",
@@ -30,6 +30,12 @@
     "keyboard-name": "logitech-k360",
     "on-click": "hyprctl switchxkblayout all next",
     "tooltip": false
+  },
+
+  "custom/calculator": {
+    "format": "\uf1ec",
+    "tooltip-format": "Калькулятор — плавающее окно",
+    "on-click": "~/.local/share/om/scripts/om-launch-or-focus 'org\\.gnome\\.Calculator' 'uwsm app -- gnome-calculator'"
   },
 
   "custom/hermes-desktop": {
