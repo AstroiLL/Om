@@ -6,7 +6,7 @@
   "spacing": 6,
   "modules-left": ["custom/launcher", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/calculator", "custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
+  "modules-right": ["custom/calculator", "custom/ip-egress", "custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
 
   "custom/launcher": {
     "format": "\uf0c9",
@@ -36,6 +36,14 @@
     "format": "\uf1ec",
     "tooltip-format": "Калькулятор — плавающее окно",
     "on-click": "~/.local/share/om/scripts/om-launch-or-focus 'org\\.gnome\\.Calculator' 'uwsm app -- gnome-calculator'"
+  },
+
+  "custom/ip-egress": {
+    "exec": "~/.local/share/om/scripts/om-ip-egress",
+    "return-type": "json",
+    "interval": 300,
+    "tooltip": true,
+    "on-click": "~/.local/share/om/scripts/om-ip-egress --refresh"
   },
 
   "custom/hermes-desktop": {

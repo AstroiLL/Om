@@ -25,3 +25,7 @@ window#waybar { background: #1a1b26; color: #a9b1d6; border-bottom: 1px solid #2
 #memory { color: #9ece6a; }
 #pulseaudio, #cpu, #memory, #tray { padding: 0 6px; }
 tooltip { background: #24283b; border: 1px solid #414868; color: #c0caf5; }
+
+#custom-ip-egress { font-family: "DejaVu Sans", sans-serif; font-size: 16px; padding: 0 6px; }
+#custom-ip-egress.stale { opacity: 0.65; }
+#custom-ip-egress.unavailable { color: #f7768e; font-family: "DejaVu Sans", sans-serif; font-size: 12px; }

@@ -33,6 +33,7 @@ The repo lives anywhere; `install.sh` links it to `~/.local/share/om` (use this 
 | bash helpers | `configs/bash/om.bash` | sourced from `~/.bashrc` |
 | mc skins | `configs/mc/skins/` | `~/.local/share/mc/skins` |
 | GTK overrides | `configs/gtk/` | `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/gtk*.css` |
+| IP egress indicator | `scripts/om-ip-egress`, `docs/waybar-ip-egress.md` | Waybar polls every 300 seconds |
 | systemd user units | `configs/systemd-user/` (+ `dropins/hyprland-only.conf`) | `~/.config/systemd/user/` |
 | Scripts | `scripts/om-*` | `~/.local/bin/om-*` |
 

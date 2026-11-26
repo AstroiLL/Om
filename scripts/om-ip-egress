@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Waybar module: public egress IP and its country (route-aware, JSON stdout)."""
+import ipaddress
+import json
+import logging
+import os
+import sys
+import urllib.error
+import urllib.request
+
+API = os.environ.get("OM_IP_GEO_API", "https://api.country.is/")
+TIMEOUT = 8
+CACHE_DIR = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "om")
+os.makedirs(CACHE_DIR, exist_ok=True)
+CACHE = os.path.join(CACHE_DIR, "ip-egress.json")
+logging.basicConfig(filename=os.path.join(CACHE_DIR, "ip-egress.log"), level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s")
+
+
+def fetch():
+    # Country.is returns the public IP observed at its HTTPS endpoint plus the ISO country
+    # in one response. A single endpoint avoids inconsistent results across services.
+    req = urllib.request.Request(API, headers={"Accept": "application/json", "User-Agent": "Om-Waybar-IP/1.0"})
+    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=TIMEOUT) as r:
+        data = json.load(r)
+    ip = str(ipaddress.ip_address(data["ip"]))
+    country = data.get("country") or data.get("countryCode")
+    if not isinstance(country, str) or len(country) != 2:
+        raise ValueError("invalid country API response")
+    return {"ip": ip, "country": country.upper()}
+
+
+def load_cache():
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data.get("ip"), str) and len(data.get("country", "")) == 2:
+            return data
+    except (OSError, ValueError, TypeError):
+        pass
+    return None
+
+
+def main():
+    cached = load_cache()
+    try:
+        data = fetch()
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        tmp = CACHE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        os.replace(tmp, CACHE)
+        stale = False
+    except (OSError, ValueError, KeyError, urllib.error.URLError, subprocess.SubprocessError) as e:
+        logging.warning("IP/country refresh failed: %s", e)
+        data, stale = cached, bool(cached)
+        if not data:
+            print(json.dumps({"text": "IP ?", "tooltip": f"Не удалось определить IP/страну: {e}", "class": "unavailable"}, ensure_ascii=False))
+            return
+    flag = "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in data["country"])
+    countries = os.path.join("/usr", "share", "iso-codes", "json", "iso_3166-1.json")
+    try:
+        with open(countries, encoding="utf-8") as f:
+            entries = json.load(f)["3166-1"]
+        country = next(x["name"] for x in entries if x["alpha_2"] == data["country"])
+    except (OSError, ValueError, KeyError, StopIteration):
+        country = data["country"]
+    tooltip = f"Страна выхода в интернет: {country} ({data['country']})\nПубличный IPv4 по умолчанию: {data['ip']}"
+    if stale:
+        tooltip += "\nНе удалось обновить; показаны последние сохранённые данные."
+    print(json.dumps({"text": flag, "tooltip": tooltip, "class": "stale" if stale else "ok"}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

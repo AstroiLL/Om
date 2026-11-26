@@ -22,6 +22,10 @@ swayosd
 libnotify
 playerctl
 
+# Route and country data
+iproute2
+iso-codes
+
 # Terminal and shell
 foot
 tmux
