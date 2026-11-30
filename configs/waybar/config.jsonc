@@ -6,7 +6,7 @@
   "spacing": 6,
   "modules-left": ["custom/launcher", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/calculator", "custom/ip-egress", "custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
+  "modules-right": ["custom/calculator", "custom/ip-egress", "custom/herdr", "custom/hermes-desktop", "custom/hermes", "hyprland/language", "pulseaudio", "cpu", "memory", "tray"],
 
   "custom/launcher": {
     "format": "\uf0c9",
@@ -44,6 +44,12 @@
     "interval": 300,
     "tooltip": true,
     "on-click": "~/.local/share/om/scripts/om-ip-egress --refresh"
+  },
+
+  "custom/herdr": {
+    "format": "\uf120 Herdr",
+    "tooltip-format": "Herdr — открыть или переключиться",
+    "on-click": "~/.local/share/om/scripts/om-launch-or-focus herdr-app 'uwsm app -- herdr-app'"
   },
 
   "custom/hermes-desktop": {
